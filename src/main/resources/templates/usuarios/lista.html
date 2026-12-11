@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Usuarios | Telar MX</title>
+    <link rel="stylesheet" th:href="@{/css/gestion.css}">
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/logo-telar-mx.svg}">
+</head>
+<body>
+<div class="app-shell">
+    <aside th:replace="~{fragments/menu :: menu('/usuarios')}"></aside>
+    <main class="content">
+        <header class="page-header">
+            <div><p class="eyebrow">Accesos</p>
+                <h1>Usuarios</h1>
+                <p class="subtitle">Cuentas con acceso al sistema (administradores y personal de ventas).</p></div>
+            <a class="button button-primary" th:href="@{/usuarios/nuevo}">＋ Nuevo usuario</a></header>
+        <div class="notice success" th:if="${mensaje}" th:text="${mensaje}"></div>
+        <section class="summary-grid">
+            <article class="summary-card"><span>Usuarios registrados</span><strong th:text="${totalUsuarios}">0</strong></article>
+        </section>
+        <section class="panel">
+            <form class="panel-toolbar" method="get" th:action="@{/usuarios}"><h2>Registro de usuarios</h2>
+                <div class="toolbar-actions"><input class="input search-input" name="q" placeholder="Nombre o correo"
+                                                    th:value="${busqueda}" type="search">
+                    <button class="button button-secondary" type="submit">Buscar</button>
+                </div>
+            </form>
+            <div class="table-scroll" th:if="${!#lists.isEmpty(usuarios)}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>N.º</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${usuarios}">
+                        <td th:text="${u.id}">1</td>
+                        <td><strong th:text="${u.nombre}">Nombre</strong></td>
+                        <td th:text="${u.correo}">correo@ejemplo.com</td>
+                        <td><span class="status-badge" th:text="${u.rolEtiqueta}">Rol</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="empty-state" th:if="${#lists.isEmpty(usuarios)}"><strong>No hay usuarios para mostrar</strong><span
+                    th:text="${busqueda != null and !busqueda.isBlank()} ? 'Prueba con otro nombre o correo.' : 'Crea el primer usuario del sistema.'">Crea el primer usuario del sistema.</span></div>
+            <footer class="panel-foot" th:text="|${#lists.size(usuarios)} de ${totalUsuarios} usuarios|">0 usuarios</footer>
+        </section>
+    </main>
+</div>
+</body>
+</html>
